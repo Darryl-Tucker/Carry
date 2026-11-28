@@ -363,6 +363,7 @@ export class UseAbilityManager {
 
 export function abilityBar(player, e) {
     if (!player.isSneaking) return
+
     e.cancel = true;
 
     const ab = abilityData.get(player.id) ?? {};

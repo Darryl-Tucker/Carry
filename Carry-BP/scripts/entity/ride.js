@@ -85,7 +85,7 @@ export function addEntityRide({ Player, Target, StartRun, EndRun }) {
 
     riderData.set(Target.id, { id: carrier.id, level: 1 }); // Hedefi taşıyıcıya bindir
 
-    if (!StartRun && !EndRun) return
+    if (!StartRun || !EndRun) return
     system.clearRun(StartRun); // Run'ları temizleyebiliriz gerek kalmadı
     system.clearRun(EndRun)
 }
@@ -119,7 +119,6 @@ export function clearEntityRide(entity) {
 
     if (data.carriedLevel === riderData.get(entity.id).level) {
         data.carriedLevel--;
-        console.warn(entity.nameTag + " : " + data.carriedLevel);
         riderData.delete(entity.id);
 
         if (data.carriedLevel < 1) carrierData.delete(carrier.id)
@@ -128,7 +127,6 @@ export function clearEntityRide(entity) {
 
     for (const rider of carrier.dimension.getEntities().filter(r => riderData.get(r.id)?.id === carrier.id && entity.id !== r.id)) {
         data.carriedLevel--;
-        console.warn(rider.nameTag + " : " + data.carriedLevel);
         riderData.get(rider.id).level = data.carriedLevel
     }
     data.carriedLevel = currentCarriedLevel

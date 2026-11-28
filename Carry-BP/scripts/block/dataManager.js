@@ -125,7 +125,7 @@ export function placeBlock(player, target) {
 
     const tolerance = 5;
     let entityBlockDuration = 0;
-    system.run(() => target.triggerEvent("block:blockSize"));
+    system.run(() => target.triggerEvent("blockSize:big"));
 
     const runIntervalId = system.runInterval(() => {
         const identifier = "blockId:" + player.id;

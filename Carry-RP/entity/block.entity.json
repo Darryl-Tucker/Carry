@@ -35,15 +35,18 @@
         "cobblestone": "textures/entity/blocks/cobblestone",
         "poppy": "textures/entity/blocks/poppy",
         "brewing_stand": "textures/entity/blocks/brewing_stand",
-        "grindstone": "textures/entity/blocks/grindstone"
-
+        "grindstone": "textures/entity/blocks/grindstone",
+        "gravel": "textures/entity/blocks/gravel",
+        "sand": "textures/entity/blocks/sand",
+        "oak_planks": "textures/entity/blocks/oak_planks"
       },
       "geometry": {
         "default": "geometry.block",
         "anvil": "geometry.anvil",
         "enchanting_table": "geometry.enchanting_table",
         "brewing_stand": "geometry.brewing_stand",
-        "grindstone": "geometry.grindstone"
+        "grindstone": "geometry.grindstone",
+        "stairs": "geometry.stairs"
       },
       "scripts": {
         "scale": "0.5"

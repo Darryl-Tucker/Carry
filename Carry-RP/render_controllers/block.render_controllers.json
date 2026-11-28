@@ -33,7 +33,11 @@
             "Geometry.default",
             "Geometry.default",
             "Geometry.brewing_stand",
-            "Geometry.grindstone"
+            "Geometry.grindstone",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.stairs"
           ]
         },
         "textures": {
@@ -66,7 +70,11 @@
             "Texture.cobblestone",
             "Texture.poppy",
             "Texture.brewing_stand",
-            "Texture.grindstone"
+            "Texture.grindstone",
+            "Texture.gravel",
+            "Texture.sand",
+            "Texture.oak_planks",
+            "Texture.oak_planks"
           ]
         }
       },
