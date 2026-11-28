@@ -49,11 +49,11 @@ world.beforeEvents.entityHurt.subscribe(e => {
     clearEntityRide(hurtEntity); // Ride verisini temizle
     clearEntityCarrier(hurtEntity);
 
-    if (hurtEntity.typeId !== "minecraft:player") return // Hasar yiyen tipi player mı?
-
     const rider = world.getAllPlayers().find(r => carryEntityData.get(r.id)?.id === hurtEntity.id); // rider'ın veri id === Hasar yiyen canlı id
     if (rider) managePlayerData({ Player: rider, Target: hurtEntity, carryDelete: true }) // Eğer bulduysa sil
 
+    if (hurtEntity.typeId !== "minecraft:player") return // Hasar yiyen tipi player mı?
+    
     if (carryEntityData.has(hurtEntity.id)) {
         const target = world.getEntity(carryEntityData.get(hurtEntity.id)?.id);
         placeBlock(hurtEntity, target);
@@ -96,6 +96,9 @@ world.beforeEvents.explosion.subscribe(e => {
 
 world.beforeEvents.playerInteractWithBlock.subscribe(e => {
     const { player, block } = e;
+
+    const manager = new UnlockAbilityManager(player);
+    manager.potato(block);
 
     saveBlock(player, block, e);
     if (carryEntityData.has(player.id)) e.cancel = true

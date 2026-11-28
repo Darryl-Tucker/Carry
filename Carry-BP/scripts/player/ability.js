@@ -6,7 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { system, EntityDamageCause } from "@minecraft/server";
+import { system, EntityDamageCause, ItemStack, world } from "@minecraft/server";
 import { carryEntityData } from "../entity/carry";
 import { addEntityRide, clearEntityCarrier, clearEntityRide } from "../entity/ride";
 import { excludeEntities, texts } from "../utils/db";
@@ -94,40 +94,49 @@ export class UnlockAbilityManager {
     snowGolem(damageSource, hurtEntity) {
         if (this.data?.snowGolem) return
 
-        if (damageSource.cause === "freezing" && carryEntityData.get(hurtEntity.id)?.typeId === "minecraft:snow_golem") {
-            this.data.snowGolem = true;
-            abilityData.set(this.player.id, this.data);
+        if (damageSource.cause !== "freezing" || carryEntityData.get(hurtEntity.id)?.typeId !== "minecraft:snow_golem") return
+        this.data.snowGolem = true;
+        abilityData.set(this.player.id, this.data);
 
-            this.player.setDynamicProperty("snowGolem", true);
+        this.player.setDynamicProperty("snowGolem", true);
 
-            system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.snowGolem))
-        }
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.snowGolem))
     }
 
     blaze(damageSource) {
         if (this.data?.blaze) return
 
-        if (damageSource.damagingEntity?.typeId === "minecraft:blaze" && damageSource.cause === "projectile") {
-            this.data.blaze = true;
-            abilityData.set(this.player.id, this.data);
+        if (damageSource.damagingEntity?.typeId !== "minecraft:blaze" || damageSource.cause !== "projectile") return
+        this.data.blaze = true;
+        abilityData.set(this.player.id, this.data);
 
-            this.player.setDynamicProperty("blaze", true);
+        this.player.setDynamicProperty("blaze", true);
 
-            system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.blaze))
-        }
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.blaze))
     }
 
     warden(damageSource) {
         if (this.data?.warden) return
 
-        if (damageSource.cause === "drowning") {
-            this.data.warden = true;
-            abilityData.set(this.player.id, this.data);
+        if (damageSource.cause !== "drowning") return
+        this.data.warden = true;
+        abilityData.set(this.player.id, this.data);
 
-            this.player.setDynamicProperty("warden", true);
+        this.player.setDynamicProperty("warden", true);
 
-            system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.warden))
-        }
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.warden))
+    }
+
+    potato(block) {
+        if (this.data?.potato) return
+
+        if (block.typeId !== "minecraft:potatoes") return
+        this.data.potato = true;
+        abilityData.set(this.player.id, this.data);
+
+        this.player.setDynamicProperty("potato", true);
+
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.potato))
     }
 }
 
@@ -165,32 +174,36 @@ export class UseAbilityManager {
                     this.normal(runIntervalId, runTimeOutId)
                     break
 
-                case 0: // Boomerang
+                case 0:
                     if (this.ab?.ghast) this.ghast()
                     break
 
-                case 1: // Sky Spinner
+                case 1:
                     if (this.ab?.breeze) this.breeze(runIntervalId, runTimeOutId)
                     break
 
-                case 2: // Enderman
-                    if (this.ab?.enderman) system.clearRun(runIntervalId)
+                case 2:
+                    system.clearRun(runIntervalId)
                     break
 
-                case 3: // Creeper
-                    if (this.ab?.creeper) system.clearRun(runIntervalId)
+                case 3:
+                    system.clearRun(runIntervalId)
                     break
 
-                case 4: // Snow Golem
+                case 4:
                     if (this.ab?.snowGolem) this.snowGolem()
                     break
 
-                case 5: // Blaze
+                case 5:
                     if (this.ab?.blaze) this.blaze()
                     break
 
-                case 6: // Warden
+                case 6:
                     if (this.ab?.warden) this.warden()
+                    break
+
+                case 7:
+                    if (this.ab?.potato) this.potato(true)
                     break
             }
         });
@@ -211,21 +224,25 @@ export class UseAbilityManager {
                     }
                     break
 
-                case 2: // Enderman
+                case 2:
                     if (this.ab?.enderman) this.enderman()
                     break
 
-                case 3: // Creeper
+                case 3:
                     if (this.ab?.creeper) this.creeper()
                     break
 
-                case 6: // Warden
+                case 6:
                     if (this.ab?.warden) this.warden(true)
+                    break
+
+                case 7:
+                    if (this.ab?.potato) this.potato()
                     break
             }
 
             system.clearRun(runIntervalId)
-        }, this.power + 5);
+        }, this.power * 2);
 
     }
 
@@ -286,7 +303,7 @@ export class UseAbilityManager {
         this.target.dimension.spawnParticle("minecraft:cauldron_explosion_emitter", this.target.location);
         this.target.addEffect("fire_resistance", 20, { amplifier: 255, showParticles: false });
 
-        const iceLocs = [
+        const blocksLoc = [
             { x: this.target.location.x, y: this.target.location.y, z: this.target.location.z },
             { x: this.target.location.x + 1, y: this.target.location.y, z: this.target.location.z },
             { x: this.target.location.x, y: this.target.location.y, z: this.target.location.z + 1 },
@@ -296,9 +313,9 @@ export class UseAbilityManager {
             { x: this.target.location.x, y: this.target.location.y + 1, z: this.target.location.z + 1 },
         ];
 
-        for (const iceLoc of iceLocs) {
-            if (iceLocs.y > 319 || iceLocs.y < -63) return
-            const block = this.target.dimension.getBlock(iceLoc);
+        for (const blockLoc of blocksLoc) {
+            if (blockLoc.y > 319 || blockLoc.y < -63) continue
+            const block = this.target.dimension.getBlock(blockLoc);
 
             if (block?.typeId === "minecraft:fire") block.setType("minecraft:air")
         }
@@ -312,14 +329,14 @@ export class UseAbilityManager {
     blaze() {
         this.target.addEffect("fire_resistance", 500, { amplifier: 255, showParticles: false });
 
-        const fireLocs = [
+        const blockLocs = [
             { x: this.target.location.x, y: this.target.location.y, z: this.target.location.z },
             { x: this.target.location.x + 1, y: this.target.location.y + 1, z: this.target.location.z + 1 },
         ];
 
-        for (const fireLoc of fireLocs) {
-            if (fireLoc.y > 319 || fireLoc.y < -63) return
-            const block = this.target.dimension.getBlock(fireLoc);
+        for (const blockLoc of blockLocs) {
+            if (blockLoc.y > 319 || blockLoc.y < -63) continue
+            const block = this.target.dimension.getBlock(blockLoc);
 
             if (block?.typeId === "minecraft:air") block.setType("minecraft:fire")
         }
@@ -339,6 +356,7 @@ export class UseAbilityManager {
                 target.addEffect("invisibility", 100, { showParticles: false });
                 target.kill()
             }
+
             else {
                 clearEntityCarrier(target);
                 clearEntityRide(target);
@@ -347,17 +365,42 @@ export class UseAbilityManager {
             return
         }
 
-        if (!this.targetData.has("destroying")) {
+        if (this.targetData.has("destroying"))
+            for (const entity of this.player.dimension.getEntities().filter(e => this.target.id !== e.id))
+                entity.teleport(entity.location)
+
+        else
             for (const doomed of this.entities) {
                 doomed.dimension.spawnParticle("minecraft:warden_dig", { x: doomed.location.x, y: doomed.location.y + 0.50, z: doomed.location.z });
                 this.targetData.set("destroying", { id: doomed.id });
                 break
             }
+    }
+
+    potato(effect = null) {
+        if (effect) {
+            const potato = new ItemStack("minecraft:potato", 1);
+
+            const entity = this.target.dimension.spawnItem(potato, this.target.location);
+            this.targetData.set(entity.id, true);
+            return
         }
 
-        else
-            for (const entity of this.player.dimension.getEntities().filter(e => this.target.id !== e.id))
-                entity.teleport(entity.location)
+        if (this.target.location.y > 319 || this.target.location.y < -63) return
+
+        for (const [potatoId] of this.targetData) {
+            const potato = world.getEntity(potatoId);
+            if (potato) potato.remove() // patatesleri kaldırıyorum lag yaratabilir
+        }
+
+        const distance = 1;
+
+        this.target.runCommand(
+            `fill 
+            ${this.target.location.x + distance} ${this.target.location.y + distance} ${this.target.location.z + distance} 
+            ${this.target.location.x - distance} ${this.target.location.y - distance} ${this.target.location.z - distance} 
+            air destroy`
+        )
     }
 }
 
@@ -367,7 +410,7 @@ export function abilityBar(player, e) {
     e.cancel = true;
 
     const ab = abilityData.get(player.id) ?? {};
-    const maxAbility = 6;
+    const maxAbility = 7;
 
     ab.abilityPage = (ab?.abilityPage ?? -1) + 1;
     abilityData.set(player.id, ab);
@@ -409,6 +452,11 @@ export function abilityBar(player, e) {
             case 6:
                 if (!ab?.warden) player.sendMessage({ rawtext: [{ text: ">> §0Warden §r-->§c " }, { translate: texts.howToUnlockAbilities.warden }] })
                 else player.sendMessage(">> §0Warden")
+                break
+
+            case 7:
+                if (!ab?.potato) player.sendMessage({ rawtext: [{ text: ">> §gPotato §r-->§c " }, { translate: texts.howToUnlockAbilities.potato }] })
+                else player.sendMessage(">> §gPotato")
                 break
         }
     });

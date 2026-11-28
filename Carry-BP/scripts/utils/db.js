@@ -176,6 +176,7 @@ export const texts = {
         snowGolem: "unlocked.snowGolem",
         blaze: "unlocked.blaze",
         warden: "unlocked.warden",
+        potato: "unlocked.potato"
     },
 
     howToUnlockAbilities: {
@@ -185,7 +186,8 @@ export const texts = {
         creeper: "howToUnlock.creeper",
         snowGolem: "howToUnlock.snowGolem",
         blaze: "howToUnlock.blaze",
-        warden: "howToUnlock.warden"
+        warden: "howToUnlock.warden",
+        potato: "howToUnlock.potato"
     }
 };
 
