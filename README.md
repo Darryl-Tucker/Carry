@@ -6,11 +6,12 @@ A fun add-on that lets you pick up, throw, and stack mobs on top of each other i
 ## 🎮 HOW TO PLAY?
 | Action              | Control                                                   |
 | ------------------- | --------------------------------------------------------- |
-| Pick up a mob       | Sneak and interact with a supported mob, both hands empty |
-| Start/stop charging | Interact with the carried mob (toggle, no need to hold)   |
-| Throw               | Hit the carried mob while charging                        |
+| Pick up a mob       | Sneak and interact with a supported mob/block, both hands empty |
+| Start/stop charging | Interact with the carried mob/block (toggle, no need to hold)   |
+| Throw               | Hit the carried mob/block while charging                        |
 | Cancel charge       | Sneak                                                     |
-| Place               | Hit the carried mob without charging                      |
+| Place               | Hit the carried mob/block without charging                      |
+| Ability Selection   | Sneak and interact while carrying a mob/block             |
 
 ***
 
@@ -25,6 +26,7 @@ A fun add-on that lets you pick up, throw, and stack mobs on top of each other i
 ## 🌐 Supported Languages
 * Turkish (Türkçe)
 * English
+* Russian (Русский)
 
 ## 🐾 Supported Mobs
 
