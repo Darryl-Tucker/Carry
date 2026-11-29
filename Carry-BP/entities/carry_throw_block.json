@@ -36,7 +36,18 @@
       "gravel": { "minecraft:variant": { "value": 29 } },
       "sand": { "minecraft:variant": { "value": 30 } },
       "oak_planks": { "minecraft:variant": { "value": 31 } },
-      "oak_stairs": { "minecraft:variant": { "value": 32 } }
+      "oak_stairs": { "minecraft:variant": { "value": 32 } },
+      "diamond_ore": { "minecraft:variant": { "value": 33 } },
+      "iron_ore": { "minecraft:variant": { "value": 34 } },
+      "gold_ore": { "minecraft:variant": { "value": 35 } },
+      "lapis_ore": { "minecraft:variant": { "value": 36 } },
+      "redstone_ore": { "minecraft:variant": { "value": 37 } },
+      "coal_ore": { "minecraft:variant": { "value": 38 } },
+      "copper_ore": { "minecraft:variant": { "value": 39 } },
+      "emerald_ore": { "minecraft:variant": { "value": 40 } },
+      "nether_gold_ore": { "minecraft:variant": { "value": 41 } },
+      "quartz_ore": { "minecraft:variant": { "value": 42 } },
+      "ancient_debris": { "minecraft:variant": { "value": 43 } }
     },
     "components": {
       "minecraft:dimension_bound": {},
@@ -85,7 +96,18 @@
       "gravel": { "remove": { "remove_all": true }, "add": { "component_groups": [ "gravel" ] } },
       "sand": { "remove": { "remove_all": true }, "add": { "component_groups": [ "sand" ] } },
       "oak_planks": { "remove": { "remove_all": true }, "add": { "component_groups": [ "oak_planks" ] } },
-      "oak_stairs": { "remove": { "remove_all": true }, "add": { "component_groups": [ "oak_stairs" ] } }
+      "oak_stairs": { "remove": { "remove_all": true }, "add": { "component_groups": [ "oak_stairs" ] } },
+      "diamond_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "diamond_ore" ] } },
+      "iron_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "iron_ore" ] } },
+      "gold_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "gold_ore" ] } },
+      "lapis_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "lapis_ore" ] } },
+      "redstone_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "redstone_ore" ] } },
+      "coal_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "coal_ore" ] } },
+      "copper_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "copper_ore" ] } },
+      "emerald_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "emerald_ore" ] } },
+      "nether_gold_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "nether_gold_ore" ] } },
+      "quartz_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "quartz_ore" ] } },
+      "ancient_debris": { "remove": { "remove_all": true }, "add": { "component_groups": [ "ancient_debris" ] } }
     }
   }
 }

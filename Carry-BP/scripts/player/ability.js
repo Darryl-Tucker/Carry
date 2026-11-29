@@ -94,7 +94,7 @@ export class UnlockAbilityManager {
     snowGolem(damageSource, hurtEntity) {
         if (this.data?.snowGolem) return
 
-        if (damageSource.cause !== "freezing" || carryEntityData.get(hurtEntity.id)?.typeId !== "minecraft:snow_golem") return
+        if (damageSource.cause !== "freezing" && carryEntityData.get(hurtEntity.id)?.typeId !== "minecraft:snow_golem") return
         this.data.snowGolem = true;
         abilityData.set(this.player.id, this.data);
 
@@ -158,90 +158,88 @@ export class UseAbilityManager {
 
     loop() {
         const runIntervalId = system.runInterval(() => {
-            if (!this.target || !this.target?.isValid) {
-                system.clearRun(runIntervalId);
-                system.clearRun(runTimeOutId);
-                return
+            try {
+                if (this.ab?.abilityPage !== undefined || this.ab?.abilityPage !== 2 || this.ab?.abilityPage !== 3)
+                    this.entities = this.target.dimension.getEntities({
+                        location: this.target.location, maxDistance: 1.70, excludeTypes: this.excludeTypes
+                    }).filter(m => m.id !== this.target.id && m.id !== this.player.id)
+
+                switch (this.ab?.abilityPage) {
+                    default: // normal
+                        this.normal(runIntervalId, runTimeOutId)
+                        break
+
+                    case 0:
+                        if (this.ab?.ghast) this.ghast()
+                        break
+
+                    case 1:
+                        if (this.ab?.breeze) this.breeze(runIntervalId, runTimeOutId)
+                        break
+
+                    case 2:
+                        system.clearRun(runIntervalId)
+                        break
+
+                    case 3:
+                        system.clearRun(runIntervalId)
+                        break
+
+                    case 4:
+                        if (this.ab?.snowGolem) this.snowGolem()
+                        break
+
+                    case 5:
+                        if (this.ab?.blaze) this.blaze()
+                        break
+
+                    case 6:
+                        if (this.ab?.warden) this.warden()
+                        break
+
+                    case 7:
+                        if (this.ab?.potato) this.potato(true)
+                        break
+                }
             }
-
-            if (this.ab?.abilityPage !== undefined || this.ab?.abilityPage !== 2 || this.ab?.abilityPage !== 3)
-                this.entities = this.target.dimension.getEntities({
-                    location: this.target.location, maxDistance: 1.70, excludeTypes: this.excludeTypes
-                }).filter(m => m.id !== this.target.id && m.id !== this.player.id)
-
-            switch (this.ab?.abilityPage) {
-                default: // normal
-                    this.normal(runIntervalId, runTimeOutId)
-                    break
-
-                case 0:
-                    if (this.ab?.ghast) this.ghast()
-                    break
-
-                case 1:
-                    if (this.ab?.breeze) this.breeze(runIntervalId, runTimeOutId)
-                    break
-
-                case 2:
-                    system.clearRun(runIntervalId)
-                    break
-
-                case 3:
-                    system.clearRun(runIntervalId)
-                    break
-
-                case 4:
-                    if (this.ab?.snowGolem) this.snowGolem()
-                    break
-
-                case 5:
-                    if (this.ab?.blaze) this.blaze()
-                    break
-
-                case 6:
-                    if (this.ab?.warden) this.warden()
-                    break
-
-                case 7:
-                    if (this.ab?.potato) this.potato(true)
-                    break
+            catch {
+                system.clearRun(runIntervalId);
+                system.clearRun(runTimeOutId)
             }
         });
 
         //----------------------------------------------------------
 
         const runTimeOutId = system.runTimeout(async () => {
-            if (!this.target || !this.target?.isValid) {
-                system.clearRun(runTimeOutId);
-                return
+            try {
+                switch (this.ab?.abilityPage) {
+                    case 0: // Boomerang
+                        if (this.ab?.ghast) {
+                            this.ghast(true);
+                            await system.waitTicks(this.power)
+                        }
+                        break
+
+                    case 2:
+                        if (this.ab?.enderman) this.enderman()
+                        break
+
+                    case 3:
+                        if (this.ab?.creeper) this.creeper()
+                        break
+
+                    case 6:
+                        if (this.ab?.warden) this.warden(true)
+                        break
+
+                    case 7:
+                        if (this.ab?.potato) this.potato()
+                        break
+                }
+
+                system.clearRun(runIntervalId)
             }
-
-            switch (this.ab?.abilityPage) {
-                case 0: // Boomerang
-                    if (this.ab?.ghast) {
-                        this.ghast(true);
-                        await system.waitTicks(this.power)
-                    }
-                    break
-
-                case 2:
-                    if (this.ab?.enderman) this.enderman()
-                    break
-
-                case 3:
-                    if (this.ab?.creeper) this.creeper()
-                    break
-
-                case 6:
-                    if (this.ab?.warden) this.warden(true)
-                    break
-
-                case 7:
-                    if (this.ab?.potato) this.potato()
-                    break
-            }
-
-            system.clearRun(runIntervalId)
+            catch { system.clearRun(runIntervalId) }
         }, this.power * 2);
 
     }
@@ -252,6 +250,8 @@ export class UseAbilityManager {
     }
 
     ghast(returnBom = null) {
+        if (!this.target.isValid) return
+
         if (returnBom) {
             this.target.applyImpulse({ x: -this.pushEntityLoc.x, y: 0.50, z: -this.pushEntityLoc.z })
             return
@@ -266,6 +266,8 @@ export class UseAbilityManager {
     }
 
     breeze(startRun, endRun) {
+        if (!this.target.isValid) return
+
         for (const mob of this.entities) {
             mob.applyImpulse({ x: this.viewDirection.x, y: this.power - 2, z: this.viewDirection.z + 2 });
 
@@ -285,6 +287,8 @@ export class UseAbilityManager {
     }
 
     creeper() {
+        if (!this.target.isValid) return
+
         const explodeLoc = this.target.location;
         this.player.addEffect("resistance", 20, { amplifier: 255, showParticles: false });
 
@@ -300,6 +304,8 @@ export class UseAbilityManager {
     }
 
     snowGolem() {
+        if (!this.target.isValid) return
+
         this.target.dimension.spawnParticle("minecraft:cauldron_explosion_emitter", this.target.location);
         this.target.addEffect("fire_resistance", 20, { amplifier: 255, showParticles: false });
 
@@ -327,6 +333,8 @@ export class UseAbilityManager {
     }
 
     blaze() {
+        if (!this.target.isValid) return
+
         this.target.addEffect("fire_resistance", 500, { amplifier: 255, showParticles: false });
 
         const blockLocs = [
@@ -348,6 +356,8 @@ export class UseAbilityManager {
     }
 
     warden(destroyed = null) {
+        if (!this.target.isValid) return
+
         if (destroyed) {
             const target = this.player.dimension.getEntities().find(t => this.targetData.get("destroying")?.id === t.id);
             if (!target) return

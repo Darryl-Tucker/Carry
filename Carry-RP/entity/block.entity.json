@@ -38,7 +38,18 @@
         "grindstone": "textures/entity/blocks/grindstone",
         "gravel": "textures/entity/blocks/gravel",
         "sand": "textures/entity/blocks/sand",
-        "oak_planks": "textures/entity/blocks/oak_planks"
+        "oak_planks": "textures/entity/blocks/oak_planks",
+        "diamond_ore": "textures/entity/blocks/diamond_ore",
+        "iron_ore": "textures/entity/blocks/iron_ore",
+        "gold_ore": "textures/entity/blocks/gold_ore",
+        "lapis_ore": "textures/entity/blocks/lapis_ore",
+        "redstone_ore": "textures/entity/blocks/redstone_ore",
+        "coal_ore": "textures/entity/blocks/coal_ore",
+        "copper_ore": "textures/entity/blocks/copper_ore",
+        "emerald_ore": "textures/entity/blocks/emerald_ore",
+        "nether_gold_ore": "textures/entity/blocks/nether_gold_ore",
+        "quartz_ore": "textures/entity/blocks/quartz_ore",
+        "ancient_debris": "textures/entity/blocks/ancient_debris"
       },
       "geometry": {
         "default": "geometry.block",

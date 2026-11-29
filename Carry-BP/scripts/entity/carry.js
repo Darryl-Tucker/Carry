@@ -89,6 +89,16 @@ class EntityComponentManager {
         else if (entityProperty?.oozing)
             this.player.addEffect("oozing", effectDuration, { amplifier: 3, showParticles: false })
 
+        else if (
+            entityProperty?.aggressive &&
+            this.player.getGameMode() !== "Creative" &&
+            !this.entity.getComponent(EntityComponentTypes.IsTamed)
+        ) {
+            this.entity.dimension.spawnParticle("minecraft:villager_angry", this.entity.location);
+            this.entity.dimension.playSound("mob.cat.hiss", this.entity.location);
+            this.player.applyDamage(1, { cause: "entityAttack", damagingEntity: this.entity })
+        }
+
     }
 
     blockDimensionCheck() {

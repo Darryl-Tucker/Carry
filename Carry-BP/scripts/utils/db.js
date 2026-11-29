@@ -7,32 +7,10 @@
  */
 
 export const entityProperties = [
-    // -------------------------------------------------------------- No property
-    { typeId: "minecraft:cod" },
-    { typeId: "minecraft:cat" },
-    { typeId: "minecraft:strider" },
-    { typeId: "minecraft:squid" },
-    { typeId: "minecraft:glow_squid" },
-    { typeId: "minecraft:tadpole" },
-    { typeId: "minecraft:ocelot" },
-    { typeId: "minecraft:rabbit" },
-    { typeId: "minecraft:fox" },
-    { typeId: "minecraft:frog" },
-    { typeId: "minecraft:minecart" },
-    { typeId: "minecraft:chest_minecart" },
-    { typeId: "minecraft:hopper_minecart" },
-    { typeId: "minecraft:tnt_minecart" },
-    { typeId: "minecraft:command_block_minecart" },
-    { typeId: "minecraft:boat" },
-    { typeId: "minecraft:chest_boat" },
-    { typeId: "minecraft:armor_stand" },
-    { typeId: "minecraft:armadillo" },
-    { typeId: "carry_throw:block" },
-    { typeId: "minecraft:wolf" },
-    { typeId: "minecraft:dolphin" },
-    { typeId: "minecraft:sulfur_cube" },
-    // -------------------------------------------------------------- No property
-
+    // -------------------------------------------------------------- Aggressive
+    { typeId: "minecraft:cat", aggressive: true },
+    // -------------------------------------------------------------- Aggressive
+    
     // -------------------------------------------------------------- Glider
     { typeId: "minecraft:chicken", glider: true },
     // -------------------------------------------------------------- Glider
@@ -41,12 +19,12 @@ export const entityProperties = [
     { typeId: "minecraft:slime", oozing: true },
     // -------------------------------------------------------------- Oozing
 
-    // -------------------------------------------------------------- Levitation
+    // -------------------------------------------------------------- Levitator
     { typeId: "minecraft:bat", levitator: true },
     { typeId: "minecraft:allay", levitator: true },
     { typeId: "minecraft:parrot", levitator: true },
     { typeId: "minecraft:bee", levitator: true },
-    // -------------------------------------------------------------- Levitation
+    // -------------------------------------------------------------- Levitator
 
     // -------------------------------------------------------------- Freezer
     { typeId: "minecraft:snow_golem", Freezer: true },

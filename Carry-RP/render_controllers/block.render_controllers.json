@@ -37,7 +37,18 @@
             "Geometry.default",
             "Geometry.default",
             "Geometry.default",
-            "Geometry.stairs"
+            "Geometry.stairs",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default"
           ]
         },
         "textures": {
@@ -74,7 +85,18 @@
             "Texture.gravel",
             "Texture.sand",
             "Texture.oak_planks",
-            "Texture.oak_planks"
+            "Texture.oak_planks",
+            "Texture.diamond_ore",
+            "Texture.iron_ore",
+            "Texture.gold_ore",
+            "Texture.lapis_ore",
+            "Texture.redstone_ore",
+            "Texture.coal_ore",
+            "Texture.copper_ore",
+            "Texture.emerald_ore",
+            "Texture.nether_gold_ore",
+            "Texture.quartz_ore",
+            "Texture.ancient_debris"
           ]
         }
       },

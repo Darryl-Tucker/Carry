@@ -53,7 +53,7 @@ world.beforeEvents.entityHurt.subscribe(e => {
     if (rider) managePlayerData({ Player: rider, Target: hurtEntity, carryDelete: true }) // Eğer bulduysa sil
 
     if (hurtEntity.typeId !== "minecraft:player") return // Hasar yiyen tipi player mı?
-    
+
     if (carryEntityData.has(hurtEntity.id)) {
         const target = world.getEntity(carryEntityData.get(hurtEntity.id)?.id);
         placeBlock(hurtEntity, target);
@@ -107,6 +107,9 @@ world.beforeEvents.playerInteractWithBlock.subscribe(e => {
 world.beforeEvents.entityRemove.subscribe(e => {
     const removedEntity = e.removedEntity;
 
+    clearEntityCarrier(removedEntity);
+    clearEntityRide(removedEntity);
+
     if (removedEntity.typeId !== "carry_throw:block") return
     const carriedBlock = world.getAllPlayers().find(p => blockData.get(p.id)?.id === removedEntity.id);
     system.run(() => { // Eğer blok kaldırılırsa structure'den veriyi sil
@@ -138,3 +141,4 @@ world.afterEvents.playerSwingStart.subscribe(e => {
     if (!target) return // undefined dönme önlemi alıyorum
     pushEntity(player, target.entity, e)
 })
+
