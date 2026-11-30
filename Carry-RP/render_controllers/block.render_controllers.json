@@ -48,7 +48,8 @@
             "Geometry.default",
             "Geometry.default",
             "Geometry.default",
-            "Geometry.default"
+            "Geometry.default",
+            "Geometry.bad"
           ]
         },
         "textures": {
@@ -96,7 +97,8 @@
             "Texture.emerald_ore",
             "Texture.nether_gold_ore",
             "Texture.quartz_ore",
-            "Texture.ancient_debris"
+            "Texture.ancient_debris",
+            "Texture.bad"
           ]
         }
       },

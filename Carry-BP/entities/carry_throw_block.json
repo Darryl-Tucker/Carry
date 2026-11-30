@@ -47,7 +47,8 @@
       "emerald_ore": { "minecraft:variant": { "value": 40 } },
       "nether_gold_ore": { "minecraft:variant": { "value": 41 } },
       "quartz_ore": { "minecraft:variant": { "value": 42 } },
-      "ancient_debris": { "minecraft:variant": { "value": 43 } }
+      "ancient_debris": { "minecraft:variant": { "value": 43 } },
+      "bad": { "minecraft:variant": { "value": 44 } }
     },
     "components": {
       "minecraft:dimension_bound": {},
@@ -107,7 +108,8 @@
       "emerald_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "emerald_ore" ] } },
       "nether_gold_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "nether_gold_ore" ] } },
       "quartz_ore": { "remove": { "remove_all": true }, "add": { "component_groups": [ "quartz_ore" ] } },
-      "ancient_debris": { "remove": { "remove_all": true }, "add": { "component_groups": [ "ancient_debris" ] } }
+      "ancient_debris": { "remove": { "remove_all": true }, "add": { "component_groups": [ "ancient_debris" ] } },
+      "bed": { "remove": { "remove_all": true }, "add": { "component_groups": [ "bad" ] } }
     }
   }
 }

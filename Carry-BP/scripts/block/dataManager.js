@@ -9,7 +9,7 @@
 import { world, system, StructureSaveMode, EntityComponentTypes, EquipmentSlot } from "@minecraft/server";
 import { carryEntityData } from "../entity/carry";
 import { managePlayerData } from "../player/dataManager";
-import { horizontalDoubleBlocks, verticalDoubleBlocks } from "../utils/db";
+import { excludeEntities, horizontalDoubleBlocks, verticalDoubleBlocks } from "../utils/db";
 
 export const blockData = new Map();
 
@@ -140,8 +140,10 @@ export function placeBlock(player, target) {
         const block = target.dimension.getBlock(target.location);
         if (!block || !block?.isValid) return
 
+        const excludeTypes = excludeEntities.slice(9);
+
         if (!target.isOnGround) { // Bloğun hasar verebilmesi için
-            for (const entity of target.dimension.getEntities({ location: target.location, maxDistance: 1 }))
+            for (const entity of target.dimension.getEntities({ excludeTypes: excludeTypes, location: target.location, maxDistance: 1 }))
                 entity.applyDamage(1)
             return
         }

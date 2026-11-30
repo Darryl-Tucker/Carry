@@ -153,11 +153,17 @@ export class UseAbilityManager {
 
         this.pushEntityLoc = pushEntityLoc;
         this.entities = null;
-        this.excludeTypes = excludeEntities.slice(1)
+        this.excludeTypes = excludeEntities.slice(1) // Oyuncu dışında diğer canlıları yok say
     }
 
     loop() {
         const runIntervalId = system.runInterval(() => {
+            if (!this.target || !this.target.isValid) {
+                system.clearRun(runIntervalId);
+                system.clearRun(runTimeOutId);
+                return
+            }
+
             try {
                 if (this.ab?.abilityPage !== undefined || this.ab?.abilityPage !== 2 || this.ab?.abilityPage !== 3)
                     this.entities = this.target.dimension.getEntities({
@@ -211,6 +217,11 @@ export class UseAbilityManager {
         //----------------------------------------------------------
 
         const runTimeOutId = system.runTimeout(async () => {
+            if (!this.target || !this.target.isValid) {
+                system.clearRun(runIntervalId);
+                return
+            }
+
             try {
                 switch (this.ab?.abilityPage) {
                     case 0: // Boomerang

@@ -121,7 +121,6 @@ class EntityComponentManager {
             if (this.entity.typeId === "carry_throw:block" && (block.typeId === "minecraft:portal" || block.typeId === "minecraft:end_portal")) {
                 managePlayerData({ Player: this.player, carryDelete: true });
                 placeBlock(this.player, this.entity);
-                continue
             }
         }
     }

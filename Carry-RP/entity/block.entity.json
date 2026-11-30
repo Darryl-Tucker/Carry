@@ -49,7 +49,8 @@
         "emerald_ore": "textures/entity/blocks/emerald_ore",
         "nether_gold_ore": "textures/entity/blocks/nether_gold_ore",
         "quartz_ore": "textures/entity/blocks/quartz_ore",
-        "ancient_debris": "textures/entity/blocks/ancient_debris"
+        "ancient_debris": "textures/entity/blocks/ancient_debris",
+        "bad": "textures/entity/blocks/bad"
       },
       "geometry": {
         "default": "geometry.block",
@@ -57,7 +58,8 @@
         "enchanting_table": "geometry.enchanting_table",
         "brewing_stand": "geometry.brewing_stand",
         "grindstone": "geometry.grindstone",
-        "stairs": "geometry.stairs"
+        "stairs": "geometry.stairs",
+        "bad": "geometry.bad"
       },
       "scripts": {
         "scale": "0.5"
