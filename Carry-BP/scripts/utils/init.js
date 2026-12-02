@@ -41,19 +41,19 @@ export function DiskToRAM({ Player, WorldLoadEvent }) {
         if (findCarrier) riderData.set(Player.id, { id: findCarrier.id, level: 1 })
     }
 
-    // const ab = abilityData.get(Player.id) ?? {};
+    const ab = abilityData.get(Player.id) ?? {};
 
-    // const abilities = [
-    //     "ghast",
-    //     "breeze",
-    //     "enderman",
-    //     "creeper",
-    //     "snowGolem",
-    //     "blaze",
-    //     "warden",
-    //     "potato"
-    // ];
+    const abilities = [
+        "ghast",
+        "breeze",
+        "enderman",
+        "creeper",
+        "snowGolem",
+        "blaze",
+        "warden",
+        "potato"
+    ];
 
-    // for (const ability of abilities.filter(a => Player.getDynamicProperty(a))) ab[ability] = true
-    // abilityData.set(Player.id, ab)
+    for (const ability of abilities.filter(a => Player.getDynamicProperty(a))) ab[ability] = true
+    abilityData.set(Player.id, ab)
 }
