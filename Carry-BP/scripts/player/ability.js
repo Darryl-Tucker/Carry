@@ -33,18 +33,17 @@ export class UnlockAbilityManager {
     }
 
     ghast(damageSource, hurtEntity) {
-        if (this.data?.ghast || hurtEntity.typeId !== "minecraft:player") return
+        if (this.data?.ghast) return
 
         if (
-            damageSource.damagingProjectile?.typeId === "minecraft:arrow" && // Ok ise
-            damageSource.damagingEntity.id === hurtEntity.id // Hasar veren ile hasar yiyen id'leri eşit ise
-        ) {
-            this.data.ghast = true;
-            abilityData.set(this.player.id, this.data);
+            damageSource.damagingProjectile?.typeId !== "minecraft:arrow" || // Ok değilse
+            damageSource.damagingEntity.id !== hurtEntity.id // Hasar veren ile hasar yiyen id'leri eşit değilse
+        ) return // geri dön
+        this.data.ghast = true;
+        abilityData.set(this.player.id, this.data);
 
-            this.player.setDynamicProperty("ghast", true);
-            system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.ghast))
-        }
+        this.player.setDynamicProperty("ghast", true);
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.ghast))
     }
 
     breeze() {
@@ -69,14 +68,12 @@ export class UnlockAbilityManager {
     enderman() {
         if (this.data?.enderman) return
 
-        if (this.carryEntityData.typeId === "minecraft:enderman") {
-            this.data.enderman = true;
-            abilityData.set(this.player.id, this.data);
+        if (this.carryEntityData.typeId !== "minecraft:enderman") return
+        this.data.enderman = true;
+        abilityData.set(this.player.id, this.data);
+        this.player.setDynamicProperty("enderman", true);
 
-            this.player.setDynamicProperty("enderman", true);
-
-            system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.enderman))
-        }
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.enderman))
     }
 
     creeper(e) {
@@ -85,7 +82,6 @@ export class UnlockAbilityManager {
 
         this.data.creeper = true;
         abilityData.set(this.player.id, this.data);
-
         this.player.setDynamicProperty("creeper", true);
 
         system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.creeper))
@@ -97,7 +93,6 @@ export class UnlockAbilityManager {
         if (damageSource.cause !== "freezing" && carryEntityData.get(hurtEntity.id)?.typeId !== "minecraft:snow_golem") return
         this.data.snowGolem = true;
         abilityData.set(this.player.id, this.data);
-
         this.player.setDynamicProperty("snowGolem", true);
 
         system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.snowGolem))
@@ -109,7 +104,6 @@ export class UnlockAbilityManager {
         if (damageSource.damagingEntity?.typeId !== "minecraft:blaze" || damageSource.cause !== "projectile") return
         this.data.blaze = true;
         abilityData.set(this.player.id, this.data);
-
         this.player.setDynamicProperty("blaze", true);
 
         system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.blaze))
@@ -121,7 +115,6 @@ export class UnlockAbilityManager {
         if (damageSource.cause !== "drowning") return
         this.data.warden = true;
         abilityData.set(this.player.id, this.data);
-
         this.player.setDynamicProperty("warden", true);
 
         system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.warden))
@@ -133,7 +126,6 @@ export class UnlockAbilityManager {
         if (block.typeId !== "minecraft:potatoes") return
         this.data.potato = true;
         abilityData.set(this.player.id, this.data);
-
         this.player.setDynamicProperty("potato", true);
 
         system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.potato))
