@@ -17,7 +17,7 @@ export function entityRiding() {
         const rider = world.getEntity(riderId);
         const carrier = world.getEntity(carrierId.id);
 
-        if (!carrier || !rider) continue
+        if (!carrier || !rider) continue;
 
         const checkDimension = carrier.dimension.id === rider.dimension.id; // boyut değiştirirken hata almamak için
         if (!checkDimension ||
@@ -25,7 +25,7 @@ export function entityRiding() {
             (rider.typeId === "minecraft:player" && rider.isSneaking || rider.isJumping) // Binici oyuncu, eğiliyorsa veya zıplıyorsa
         ) {
             clearEntityRide(rider);
-            continue
+            continue;
         }
 
         const headPos = carrier.getHeadLocation();
@@ -42,31 +42,31 @@ export function entityRiding() {
             y: carrier.location.y + riderData.get(rider.id)?.level,
             z: carrier.location.z
         };
-        rider.teleport(carrierLoc, { facingLocation: targetFacingLocation })
+        rider.teleport(carrierLoc, { facingLocation: targetFacingLocation });
     }
 }
 
 export function addEntityRide({ Player, Target, StartRun, EndRun }) {
     if (Target.typeId === "minecraft:player") { // Oyuncu
-        if (Player.isSneaking || riderData.has(Target.id) || riderData.get(Player.id)?.id === Target.id) return
+        if (Player.isSneaking || riderData.has(Target.id) || riderData.get(Player.id)?.id === Target.id) return;
         riderData.set(Player.id, { id: Target.id, level: 1 });
         Player.setDynamicProperty("ride", Target.id);
 
         system.run(() => {
             Player.onScreenDisplay.setActionBar({ rawtext: [{ translate: "rode.player" }] });
             Target.onScreenDisplay.setActionBar({ rawtext: [{ translate: "carried.player" }] });
-            Player.playAnimation("animation.player.riding.legs", { blendOutTime: 0, stopExpression: "0", controller: "player_sit" })
+            Player.playAnimation("animation.player.riding.legs", { blendOutTime: 0, stopExpression: "0", controller: "player_sit" });
         })
-        return
+        return;
     }
     // ----------------------------------------------------------------
 
     if (Target.getComponent("minecraft:riding") || excludeEntities.includes(Target.typeId)) {
         if (StartRun && EndRun) {
             system.clearRun(StartRun); // Run'ları temizleyebiliriz gerek kalmadı
-            system.clearRun(EndRun)
+            system.clearRun(EndRun);
         }
-        return
+        return;
     } // Eğer target bir şeye biniyorsa geri dön
 
     const carrier = Target.dimension.getEntities({
@@ -75,7 +75,7 @@ export function addEntityRide({ Player, Target, StartRun, EndRun }) {
         excludeTypes: excludeEntities
     }).find(c => c.id !== Target.id && !riderData.has(c.id)); // Taşıyıcıyı bul
 
-    if (!carrier || carrierData.has(Target.id)) return // Eğer taşıyıcı varsa
+    if (!carrier || carrierData.has(Target.id)) return; // Eğer taşıyıcı varsa
     const data = carrierData.get(carrier.id) ?? {};
     data.carriedLevel = (data.carriedLevel ?? 0) + 1;
     carrierData.set(carrier.id, data);
@@ -85,16 +85,16 @@ export function addEntityRide({ Player, Target, StartRun, EndRun }) {
 
     riderData.set(Target.id, { id: carrier.id, level: 1 }); // Hedefi taşıyıcıya bindir
 
-    if (!StartRun || !EndRun) return
+    if (!StartRun || !EndRun) return;
     system.clearRun(StartRun); // Run'ları temizleyebiliriz gerek kalmadı
-    system.clearRun(EndRun)
+    system.clearRun(EndRun);
 }
 
 export function clearEntityRide(entity) {
     if (entity.typeId === "minecraft:player") {
         system.run(() => {
             if (entity && entity.isValid)
-                entity.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" })
+                entity.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" });
         });
 
         const rodePlayer = world.getAllPlayers().find(r => r.id !== entity.id && riderData.get(r.id)?.id === entity.id);
@@ -102,18 +102,18 @@ export function clearEntityRide(entity) {
             system.run(() => rodePlayer.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" }));
             riderData.delete(rodePlayer.id);
             rodePlayer.setDynamicProperty("ride", undefined);
-            return
+            return;
         }
 
         riderData.delete(entity.id);
         entity.setDynamicProperty("ride", undefined);
-        return
+        return;
     }
     // ----------------------------------------------------------------
-    if (!riderData.get(entity.id)?.id) return
+    if (!riderData.get(entity.id)?.id) return;
 
     const carrier = entity.dimension.getEntities().find(c => carrierData.has(c.id) && riderData.get(entity.id)?.id === c.id);
-    if (!carrier) return
+    if (!carrier) return;
     const data = carrierData.get(carrier.id) ?? {};
     const currentCarriedLevel = data.carriedLevel - 1;
 
@@ -121,22 +121,22 @@ export function clearEntityRide(entity) {
         data.carriedLevel--;
         riderData.delete(entity.id);
 
-        if (data.carriedLevel < 1) carrierData.delete(carrier.id)
-        return
+        if (data.carriedLevel < 1) carrierData.delete(carrier.id);
+        return;
     }
 
     for (const rider of carrier.dimension.getEntities().filter(r => riderData.get(r.id)?.id === carrier.id && entity.id !== r.id)) {
         data.carriedLevel--;
-        riderData.get(rider.id).level = data.carriedLevel
+        riderData.get(rider.id).level = data.carriedLevel;
     }
-    data.carriedLevel = currentCarriedLevel
+    data.carriedLevel = currentCarriedLevel;
     riderData.delete(entity.id);
 }
 
 export function clearEntityCarrier(entity) {
-    if (!carrierData.has(entity.id)) return
+    if (!carrierData.has(entity.id)) return;
     carrierData.delete(entity.id);
 
     for (const rider of entity.dimension.getEntities().filter(r => riderData.get(r.id)?.id === entity.id))
-        riderData.delete(rider.id)
+        riderData.delete(rider.id);
 }

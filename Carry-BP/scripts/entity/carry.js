@@ -22,7 +22,7 @@ class EntityComponentManager {
         this.entity = entity;
     }
 
-    entityHealthShow() { if (!carryEntityData.get(this.player.id)?.power) this.player.onScreenDisplay.setActionBar("[ " + (carryEntityData.get(this.player.id).health ?? 0.50) + " ]") }
+    entityHealthShow() { if (!carryEntityData.get(this.player.id)?.power) this.player.onScreenDisplay.setActionBar("[ " + (carryEntityData.get(this.player.id).health ?? 0.50) + " ]"); }
 
     suffocationBlock() {
         const distance = 0.10;
@@ -36,13 +36,13 @@ class EntityComponentManager {
         ];
 
         for (const b of blockLocs) {
-            if (b.y > 319 || b.y < -63) continue
+            if (b.y > 319 || b.y < -63) continue;
 
             const block = this.entity.dimension.getBlock({ x: b.x, y: b.y, z: b.z });
-            if (excludeBlocks.has(block?.typeId)) continue
+            if (excludeBlocks.has(block?.typeId)) continue;
 
             const direction = this.player.getViewDirection();
-            this.player.applyKnockback({ x: -direction.x, z: -direction.z }, -50)
+            this.player.applyKnockback({ x: -direction.x, z: -direction.z }, -50);
         }
     }
 
@@ -51,7 +51,7 @@ class EntityComponentManager {
         const effectDuration = 7;
 
         if (!this.entity.getComponent("minecraft:is_baby") && entityProperty?.weight)
-            this.player.addEffect("slowness", effectDuration, { amplifier: entityProperty.weight, showParticles: false })
+            this.player.addEffect("slowness", effectDuration, { amplifier: entityProperty.weight, showParticles: false });
 
         if (entityProperty?.wallClimber) {
             const distance = 1.50;
@@ -65,29 +65,29 @@ class EntityComponentManager {
             ];
 
             for (const b of blockLocs) {
-                if (b.y > 319 || b.y < -63) continue
+                if (b.y > 319 || b.y < -63) continue;
 
                 const block = this.player.dimension.getBlock({ x: b.x, y: b.y, z: b.z });
-                if (excludeBlocks.has(block?.typeId)) continue
+                if (excludeBlocks.has(block?.typeId)) continue;
 
                 if (this.rot.x <= -45) this.player.addEffect("levitation", effectDuration, { amplifier: 2, showParticles: false });
             }
         }
 
         else if (entityProperty?.Freezer)
-            this.player.addEffect("freezing", effectDuration, { amplifier: 1, showParticles: false })
+            this.player.addEffect("freezing", effectDuration, { amplifier: 1, showParticles: false });
 
         else if (this.player.isFalling && entityProperty?.glider)
-            this.player.addEffect("slow_falling", effectDuration, { amplifier: 1, showParticles: false })
+            this.player.addEffect("slow_falling", effectDuration, { amplifier: 1, showParticles: false });
 
         else if (this.rot.x <= -45 && entityProperty?.levitator)
-            this.player.addEffect("levitation", effectDuration, { amplifier: 2, showParticles: false })
+            this.player.addEffect("levitation", effectDuration, { amplifier: 2, showParticles: false });
 
         else if (entityProperty?.medic)
-            this.player.addEffect("regeneration", effectDuration, { amplifier: 3, showParticles: false })
+            this.player.addEffect("regeneration", effectDuration, { amplifier: 3, showParticles: false });
 
         else if (entityProperty?.oozing)
-            this.player.addEffect("oozing", effectDuration, { amplifier: 3, showParticles: false })
+            this.player.addEffect("oozing", effectDuration, { amplifier: 3, showParticles: false });
 
         else if (
             entityProperty?.aggressive &&
@@ -96,13 +96,13 @@ class EntityComponentManager {
         ) {
             this.entity.dimension.spawnParticle("minecraft:villager_angry", this.entity.location);
             this.entity.dimension.playSound("mob.cat.hiss", this.entity.location);
-            this.player.applyDamage(1, { cause: "entityAttack", damagingEntity: this.entity })
+            this.player.applyDamage(1, { cause: "entityAttack", damagingEntity: this.entity });
         }
 
     }
 
     blockDimensionCheck() {
-        if (this.entity.location.y > 319 || this.entity.location.y < -63) return
+        if (this.entity.location.y > 319 || this.entity.location.y < -63) return;
 
         const entityBlockLocs = [
             { x: this.entity.location.x + 1, y: this.entity.location.y, z: this.entity.location.z },
@@ -139,11 +139,11 @@ export function entityCarrying() {
         const gamemode = player.getGameMode();
 
         if (player.isSprinting || player.isEmoting || mainHand || offHand || gamemode === "Spectator" || !entity || !entity?.isValid) {
-            if (entity && entity.typeId === "carry_throw:block") placeBlock(player, entity)
+            if (entity && entity.typeId === "carry_throw:block") placeBlock(player, entity);
 
             player.playSound(sounds.carry.mobDropped, { volume: 1 });
             managePlayerData({ Player: player, Target: entity, carryDelete: true });
-            return
+            return;
         }
 
         const playerLoc = player.location;
@@ -171,20 +171,20 @@ export function entityCarrying() {
         manager.entityHealthShow();
         manager.suffocationBlock();
         manager.useEntityProperties();
-        manager.blockDimensionCheck()
+        manager.blockDimensionCheck();
     }
 }
 
 export function powerCount({ Player, EventCancel } = {}) {
     if (EventCancel) { // Switch mantığı
-        if (Player.isSneaking) return
+        if (Player.isSneaking) return;
         EventCancel.cancel = true;
 
         const data = carryEntityData.get(Player.id);
 
-        if (data?.powerCount) data.powerCount = null
-        else data.powerCount = true
-        return
+        if (data?.powerCount) data.powerCount = null;
+        else data.powerCount = true;
+        return;
     }
 
     for (const [playerId, data] of carryEntityData) {
@@ -194,17 +194,17 @@ export function powerCount({ Player, EventCancel } = {}) {
 
         if (data.powerCount && data.power < 10) {
             system.run(() => player.playSound(sounds.carry.powerCount, { pitch: 2 }));
-            data.power = data.power + 1
+            data.power = data.power + 1;
         }
 
-        if (data.power === 0) continue
+        if (data.power === 0) continue;
 
         if (player.isSneaking) {
             data.power = null;
             data.powerCount = null;
 
             player.playSound(sounds.carry.powerCanceled);
-            continue
+            continue;
         }
 
         system.run(() => player.onScreenDisplay.setActionBar(`[ ${data.power}§f ]`))
@@ -220,7 +220,7 @@ export function takeEntity(player, target, e) {
         excludeTypes.includes(target.typeId) || // Geçersiz listesinde veya
         player.isGliding || player.isEmoting || !player.isSneaking || // Gliding yapıyor, emoji kullanıyor veya eğilmiyorsa
         riderData.has(target.id) && target.typeId === "minecraft:player" // riderData'ya sahip ve oyuncu ise
-    ) return // Bunlardan biri sağlanıyorsa geri dön
+    ) return; // Bunlardan biri sağlanıyorsa geri dön
 
     e.cancel = true;
 
@@ -239,13 +239,13 @@ export function takeEntity(player, target, e) {
         clearEntityRide(target);
         managePlayerData({ Player: player, Target: target });
         system.run(() => player.playSound(sounds.carry.mobTake));
-        return
+        return;
     }
 
     system.run(() => {
         player.sendMessage({ rawtext: [{ text: "§c>> " }, { translate: "mob.carry.warn" }] });
-        player.playSound(sounds.carry.mobCarryWarn)
-    })
+        player.playSound(sounds.carry.mobCarryWarn);
+    });
 }
 
 export function pushEntity(player, target, e) {
@@ -259,7 +259,7 @@ export function pushEntity(player, target, e) {
         const viewDirection = player.getViewDirection();
         const pushEntityLoc = { x: viewDirection.x * power, y: viewDirection.y * power, z: viewDirection.z * power };
 
-        if (power > 2) pushEntityLoc.y = viewDirection.y * 2
+        if (power > 2) pushEntityLoc.y = viewDirection.y * 2;
         // Çok yukarı uçmasın diye kontrol   
 
         const Unlockmanager = new UnlockAbilityManager(player);
@@ -269,17 +269,16 @@ export function pushEntity(player, target, e) {
         UseManager.loop();
 
         if (target.typeId !== "minecraft:player")
-            target.applyImpulse(pushEntityLoc)
-
+            target.applyImpulse(pushEntityLoc);
         else
             system.runTimeout(() => {
                 if (target && target.isValid)
                     target.applyImpulse(pushEntityLoc)
-            }, 3) // milisaniye bekletiyorum çünkü teleport çakışması oluyor
+            }, 3); // milisaniye bekletiyorum çünkü teleport çakışması oluyor
 
         player.playSound(sounds.carry.mobPush);
-        return
+        return;
     }
 
-    if (target.typeId !== "minecraft:player") addEntityRide({ Player: player, Target: target })
+    if (target.typeId !== "minecraft:player") addEntityRide({ Player: player, Target: target });
 }

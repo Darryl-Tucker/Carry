@@ -14,9 +14,9 @@ import "./utils/event";
 
 system.runInterval(() => {
     entityCarrying();
-    entityRiding()
+    entityRiding();
 });
 
 system.runInterval(() => powerCount(), 3);
 
-system.runInterval(() => playerAnimation(), 100)
+system.runInterval(() => playerAnimation(), 100);

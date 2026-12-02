@@ -14,17 +14,17 @@ export function managePlayerData({ Player, Target, PlayerLeave, carryDelete }) {
     if (PlayerLeave) { // Eğer oyuncu çıkıyorsa verileri temizle
         carryEntityData.delete(Player.id);
         abilityData.delete(Player.id);
-        return
+        return;
     }
 
-    if (carryDelete) carryEntityData.delete(Player.id) // Değilse 
+    if (carryDelete) carryEntityData.delete(Player.id); // Değilse 
 
     system.run(() => {
         if (carryEntityData.has(Player.id)) {
             Player.playAnimation("animation.player.carry", { blendOutTime: 0, stopExpression: "0", controller: "block_hold" });
-            
+
             if (Target && Target.typeId === "minecraft:player")
-                Target.playAnimation("animation.player.riding.legs", { blendOutTime: 0, stopExpression: "0", controller: "player_sit" })
+                Target.playAnimation("animation.player.riding.legs", { blendOutTime: 0, stopExpression: "0", controller: "player_sit" });
         }
 
         else {
@@ -32,11 +32,14 @@ export function managePlayerData({ Player, Target, PlayerLeave, carryDelete }) {
             Player.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" });
 
             if (Target && Target.typeId === "minecraft:player")
-                Target.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" })
+                Target.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" });
         }
     })
 }
 
 export function playerAnimation() { // Her 5 saniye animasyonu kontrol et
-    for (const player of world.getAllPlayers().filter(p => carryEntityData.has(p.id))) player.playAnimation("animation.player.carry", { blendOutTime: 0, stopExpression: "0", controller: "block_hold" })
+    for (const [playerId] of carryEntityData.keys()) {
+        const player = world.getEntity(playerId);
+        player.playAnimation("animation.player.carry", { blendOutTime: 0, stopExpression: "0", controller: "block_hold" });
+    }
 }

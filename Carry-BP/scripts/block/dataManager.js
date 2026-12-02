@@ -16,7 +16,7 @@ export const blockData = new Map();
 export function saveBlock(player, block, e) {
     if (carryEntityData.has(player.id) ||
         player.isGliding || player.isEmoting || !player.isSneaking // Gliding yapıyor, emoji kullanıyor veya eğilmiyorsa
-    ) return
+    ) return;
 
     const selectedSlot = player.selectedSlotIndex;
     const mainHand = player.getComponent("minecraft:inventory").container.getItem(selectedSlot);
@@ -26,7 +26,7 @@ export function saveBlock(player, block, e) {
         const identifier = "blockId:" + player.id;
         e.cancel = true;
         system.run(() => {
-            if (world.structureManager.get(identifier)) return // zaten kayıtlı varsa geri dön
+            if (world.structureManager.get(identifier)) return; // zaten kayıtlı varsa geri dön
 
             const entityBlock = player.dimension.spawnEntity("carry_throw:block", player.location);
             try { entityBlock.triggerEvent(block.typeId.split(":")[1]); } catch { }
@@ -38,9 +38,9 @@ export function saveBlock(player, block, e) {
             player.playSound("mob.chicken.plop");
 
             if (horizontalDoubleBlocks.has(block.typeId))
-                saveHorizontalBlock(player, block)
+                saveHorizontalBlock(player, block);
             else if (verticalDoubleBlocks.has(block.typeId))
-                saveVerticalBlock(player, block)
+                saveVerticalBlock(player, block);
 
             if (!world.structureManager.get(identifier)) {
                 world.structureManager.createFromWorld(
@@ -54,11 +54,11 @@ export function saveBlock(player, block, e) {
 
             if (container)
                 for (let i = 0; i < container.size; i++)
-                    container.setItem(i, undefined)
+                    container.setItem(i, undefined);
 
 
             block.setType("minecraft:air");
-            block.setType("minecraft:air") // iç içe geçmiş bir blok olabileceği için iki kere air yapıyorum
+            block.setType("minecraft:air"); // iç içe geçmiş bir blok olabileceği için iki kere air yapıyorum
         })
     }
 }
@@ -78,7 +78,7 @@ function saveHorizontalBlock(player, block) {
         const side = player.dimension.getBlock(blockLoc);
         const sideDirection = side.permutation.getState("minecraft:cardinal_direction");
 
-        if (side.typeId !== block.typeId || sideDirection !== blockDirection) continue
+        if (side.typeId !== block.typeId || sideDirection !== blockDirection) continue;
 
         world.structureManager.createFromWorld(
             "blockId:" + player.id,
@@ -90,11 +90,11 @@ function saveHorizontalBlock(player, block) {
 
         if (inventory && inventory.container) {
             const container = inventory.container;
-            for (let i = 0; i < container.size; i++) container.setItem(i, undefined)
+            for (let i = 0; i < container.size; i++) container.setItem(i, undefined);
         }
 
         side.setType("minecraft:air");
-        break
+        break;
     }
 }
 
@@ -107,7 +107,7 @@ function saveVerticalBlock(player, block) {
     for (const blockLoc of blockLocs) {
         const side = player.dimension.getBlock(blockLoc);
 
-        if (side.typeId !== block.typeId) continue
+        if (side.typeId !== block.typeId) continue;
 
         world.structureManager.createFromWorld(
             "blockId:" + player.id,
@@ -116,12 +116,12 @@ function saveVerticalBlock(player, block) {
         );
 
         side.setType("minecraft:air");
-        break
+        break;
     }
 }
 
 export function placeBlock(player, target) {
-    if (target.typeId !== "carry_throw:block") return
+    if (target.typeId !== "carry_throw:block") return;
 
     const tolerance = 5;
     let entityBlockDuration = 0;
@@ -132,23 +132,23 @@ export function placeBlock(player, target) {
 
         if (!target.isValid || !world.structureManager.get(identifier)) {
             system.clearRun(runIntervalId);
-            return
+            return;
         }
 
-        if (target.location.y > 319 || target.location.y < -63) return
+        if (target.location.y > 319 || target.location.y < -63) return;
 
         const block = target.dimension.getBlock(target.location);
-        if (!block || !block?.isValid) return
+        if (!block || !block?.isValid) return;
 
         const excludeTypes = excludeEntities.slice(9);
 
         if (!target.isOnGround) { // Bloğun hasar verebilmesi için
             for (const entity of target.dimension.getEntities({ excludeTypes: excludeTypes, location: target.location, maxDistance: 1 }))
-                entity.applyDamage(1)
+                entity.applyDamage(1);
             return
         }
 
-        block.dimension.runCommand(`setblock ${block.x} ${block.y} ${block.z} air destroy`) // Güvenli bir şekilde kırıyorum
+        block.dimension.runCommand(`setblock ${block.x} ${block.y} ${block.z} air destroy`); // Güvenli bir şekilde kırıyorum
 
         if (entityBlockDuration >= tolerance) {
             try {
@@ -158,7 +158,7 @@ export function placeBlock(player, target) {
                 );
 
                 world.structureManager.delete(identifier);
-                target.remove()
+                target.remove();
             } catch { }
         }
         else entityBlockDuration++

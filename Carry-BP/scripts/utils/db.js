@@ -408,4 +408,4 @@ export const excludeBlocks = new Set([
     "minecraft:calibrated_sculk_sensor",
     "minecraft:bush",
     "minecraft:kelp"
-])
+]);
