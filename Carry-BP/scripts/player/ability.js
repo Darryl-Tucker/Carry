@@ -18,17 +18,17 @@ export class UnlockAbilityManager {
         this.player = player;
         this.carryEntityData = carryEntityData.get(this.player.id);
         this.data = abilityData.get(this.player.id) ?? {};
+    }
 
-        this.unlockedParticleLoc = {
+    unlockedAbilityMessage(unlockedAbilityText) {
+        const unlockedParticleLoc = {
             x: this.player.location.x,
             y: this.player.location.y + 1,
             z: this.player.location.z,
         };
-    }
 
-    unlockedAbilityMessage(unlockedAbilityText) {
         this.player.sendMessage({ rawtext: [{ text: ">>§a " }, { translate: unlockedAbilityText }] });
-        this.player.dimension.spawnParticle("minecraft:totem_particle", this.unlockedParticleLoc);
+        this.player.dimension.spawnParticle("minecraft:totem_particle", unlockedParticleLoc);
         this.player.playSound("random.levelup", { volume: 1, pitch: 0.5 });
     }
 
@@ -62,7 +62,7 @@ export class UnlockAbilityManager {
         this.player.setDynamicProperty("breeze", true);
 
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.breeze))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.breeze));
     }
 
     enderman() {
@@ -73,7 +73,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("enderman", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.enderman))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.enderman));
     }
 
     creeper(e) {
@@ -84,7 +84,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("creeper", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.creeper))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.creeper));
     }
 
     snowGolem(damageSource, hurtEntity) {
@@ -95,7 +95,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("snowGolem", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.snowGolem))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.snowGolem));
     }
 
     blaze(damageSource) {
@@ -106,7 +106,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("blaze", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.blaze))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.blaze));
     }
 
     warden(damageSource) {
@@ -117,7 +117,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("warden", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.warden))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.warden));
     }
 
     potato(block) {
@@ -128,7 +128,7 @@ export class UnlockAbilityManager {
         abilityData.set(this.player.id, this.data);
         this.player.setDynamicProperty("potato", true);
 
-        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.potato))
+        system.run(() => this.unlockedAbilityMessage(texts.unlockedAbilities.potato));
     }
 }
 
@@ -145,7 +145,6 @@ export class UseAbilityManager {
 
         this.pushEntityLoc = pushEntityLoc;
         this.entities = null;
-        this.excludeTypes = excludeEntities.slice(1) // Oyuncu dışında diğer canlıları yok say
     }
 
     loop() {
@@ -157,9 +156,11 @@ export class UseAbilityManager {
             }
 
             try {
+                const excludeTypes = excludeEntities.slice(1); // Oyuncu dışında diğer canlıları yok say
+
                 if (this.ab?.abilityPage !== undefined || this.ab?.abilityPage !== 2 || this.ab?.abilityPage !== 3)
                     this.entities = this.target.dimension.getEntities({
-                        location: this.target.location, maxDistance: 1.70, excludeTypes: this.excludeTypes
+                        location: this.target.location, maxDistance: 1.70, excludeTypes: excludeTypes
                     }).filter(m => m.id !== this.target.id && m.id !== this.player.id);
 
                 switch (this.ab?.abilityPage) {
@@ -211,7 +212,7 @@ export class UseAbilityManager {
         const runTimeOutId = system.runTimeout(async () => {
             if (!this.target || !this.target.isValid) {
                 system.clearRun(runIntervalId);
-                return
+                return;
             }
 
             try {
@@ -219,7 +220,7 @@ export class UseAbilityManager {
                     case 0: // Boomerang
                         if (this.ab?.ghast) {
                             this.ghast(true);
-                            await system.waitTicks(this.power)
+                            await system.waitTicks(this.power);
                         }
                         break;
 
@@ -254,7 +255,7 @@ export class UseAbilityManager {
         if (!this.target.isValid) return;
 
         if (returnBom) {
-            this.target.applyImpulse({ x: -this.pushEntityLoc.x, y: 0.50, z: -this.pushEntityLoc.z })
+            this.target.applyImpulse({ x: -this.pushEntityLoc.x, y: 0.50, z: -this.pushEntityLoc.z });
             return;
         }
 
@@ -276,7 +277,7 @@ export class UseAbilityManager {
             this.target.dimension.playSound("wind_charge.burst", this.target.location);
 
             system.clearRun(startRun);
-            system.clearRun(endRun)
+            system.clearRun(endRun);
             break;
         }
     }
@@ -317,7 +318,7 @@ export class UseAbilityManager {
 
             { x: this.target.location.x, y: this.target.location.y + 1, z: this.target.location.z },
             { x: this.target.location.x + 1, y: this.target.location.y + 1, z: this.target.location.z },
-            { x: this.target.location.x, y: this.target.location.y + 1, z: this.target.location.z + 1 },
+            { x: this.target.location.x, y: this.target.location.y + 1, z: this.target.location.z + 1 }
         ];
 
         for (const blockLoc of blocksLoc) {

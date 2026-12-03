@@ -98,7 +98,6 @@ class EntityComponentManager {
             this.entity.dimension.playSound("mob.cat.hiss", this.entity.location);
             this.player.applyDamage(1, { cause: "entityAttack", damagingEntity: this.entity });
         }
-
     }
 
     blockDimensionCheck() {
@@ -207,7 +206,7 @@ export function powerCount({ Player, EventCancel } = {}) {
             continue;
         }
 
-        system.run(() => player.onScreenDisplay.setActionBar(`[ ${data.power}§f ]`))
+        system.run(() => player.onScreenDisplay.setActionBar(`[ ${data.power}§f ]`));
     }
 }
 

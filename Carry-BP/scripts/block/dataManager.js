@@ -47,7 +47,7 @@ export function saveBlock(player, block, e) {
                     identifier,
                     player.dimension, block.location, block.location,
                     { saveMode: StructureSaveMode.World, includeBlocks: true, includeEntities: false }
-                )
+                );
             }
 
             const container = block.getComponent("minecraft:inventory")?.container;
@@ -59,7 +59,7 @@ export function saveBlock(player, block, e) {
 
             block.setType("minecraft:air");
             block.setType("minecraft:air"); // iç içe geçmiş bir blok olabileceği için iki kere air yapıyorum
-        })
+        });
     }
 }
 
@@ -145,7 +145,7 @@ export function placeBlock(player, target) {
         if (!target.isOnGround) { // Bloğun hasar verebilmesi için
             for (const entity of target.dimension.getEntities({ excludeTypes: excludeTypes, location: target.location, maxDistance: 1 }))
                 entity.applyDamage(1);
-            return
+            return;
         }
 
         block.dimension.runCommand(`setblock ${block.x} ${block.y} ${block.z} air destroy`); // Güvenli bir şekilde kırıyorum
@@ -161,6 +161,6 @@ export function placeBlock(player, target) {
                 target.remove();
             } catch { }
         }
-        else entityBlockDuration++
+        else entityBlockDuration++;
     })
 }

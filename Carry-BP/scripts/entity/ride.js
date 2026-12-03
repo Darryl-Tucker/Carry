@@ -56,7 +56,7 @@ export function addEntityRide({ Player, Target, StartRun, EndRun }) {
             Player.onScreenDisplay.setActionBar({ rawtext: [{ translate: "rode.player" }] });
             Target.onScreenDisplay.setActionBar({ rawtext: [{ translate: "carried.player" }] });
             Player.playAnimation("animation.player.riding.legs", { blendOutTime: 0, stopExpression: "0", controller: "player_sit" });
-        })
+        });
         return;
     }
     // ----------------------------------------------------------------
