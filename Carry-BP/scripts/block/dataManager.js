@@ -128,9 +128,7 @@ export function placeBlock(player, target) {
     system.run(() => target.triggerEvent("blockSize:big"));
 
     const runIntervalId = system.runInterval(() => {
-        const identifier = "blockId:" + player.id;
-
-        if (!target.isValid || !world.structureManager.get(identifier)) {
+        if (!target.isValid) {
             system.clearRun(runIntervalId);
             return;
         }
@@ -152,6 +150,8 @@ export function placeBlock(player, target) {
 
         if (entityBlockDuration >= tolerance) {
             try {
+                const identifier = "blockId:" + player.id;
+
                 world.structureManager.place(
                     identifier,
                     target.dimension, block.location, block.location
@@ -159,6 +159,7 @@ export function placeBlock(player, target) {
 
                 world.structureManager.delete(identifier);
                 target.remove();
+                system.clearRun(runIntervalId);
             } catch { }
         }
         else entityBlockDuration++;

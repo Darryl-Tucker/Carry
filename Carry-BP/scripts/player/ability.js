@@ -241,7 +241,6 @@ export class UseAbilityManager {
                         break;
                 }
             }
-            catch { }
             finally { system.clearRun(runIntervalId); }
         }, this.power * 2);
     }
@@ -296,13 +295,10 @@ export class UseAbilityManager {
 
         if (this.target.typeId !== "minecraft:player") this.target.remove();
 
-        try {
-            this.player.dimension.createExplosion(explodeLoc, 1, {
-                causesFire: false,
-                breaksBlocks: true,
-            });
-        }
-        catch { }
+        this.player.dimension.createExplosion(explodeLoc, 1, {
+            causesFire: false,
+            breaksBlocks: true,
+        });
     }
 
     snowGolem() {

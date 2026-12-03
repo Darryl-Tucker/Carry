@@ -50,7 +50,8 @@
         "nether_gold_ore": "textures/entity/blocks/nether_gold_ore",
         "quartz_ore": "textures/entity/blocks/quartz_ore",
         "ancient_debris": "textures/entity/blocks/ancient_debris",
-        "bad": "textures/entity/blocks/bad"
+        "bad": "textures/entity/blocks/bad",
+        "stonecutter_block": "textures/entity/blocks/stonecutter_block"
       },
       "geometry": {
         "default": "geometry.block",
@@ -59,10 +60,17 @@
         "brewing_stand": "geometry.brewing_stand",
         "grindstone": "geometry.grindstone",
         "stairs": "geometry.stairs",
-        "bad": "geometry.bad"
+        "bad": "geometry.bad",
+        "stonecutter_block": "geometry.stonecutter_block"
+      },
+      "animations": {
+        "stonecutter_loop": "animation.stonecutter_block.loop"
       },
       "scripts": {
-        "scale": "0.5"
+        "scale": "0.5",
+        "animate": [
+          { "stonecutter_loop": "query.variant == 45" }
+        ]
       },
       "render_controllers": [
         "controller.render.carry_throw_block"

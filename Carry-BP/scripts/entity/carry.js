@@ -258,8 +258,7 @@ export function pushEntity(player, target, e) {
         const viewDirection = player.getViewDirection();
         const pushEntityLoc = { x: viewDirection.x * power, y: viewDirection.y * power, z: viewDirection.z * power };
 
-        if (power > 2) pushEntityLoc.y = viewDirection.y * 2;
-        // Çok yukarı uçmasın diye kontrol   
+        if (power > 2) pushEntityLoc.y = viewDirection.y * 2; // Çok yukarı uçmasın diye kontrol  
 
         const Unlockmanager = new UnlockAbilityManager(player);
         const UseManager = new UseAbilityManager(player, viewDirection, power, target, pushEntityLoc);

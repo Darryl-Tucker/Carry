@@ -140,4 +140,4 @@ world.afterEvents.playerSwingStart.subscribe(e => {
     const target = player.getEntitiesFromViewDirection({ maxDistance: 1 }).find(t => carryEntityData.get(player.id)?.id === t.entity.id);
     if (!target) return; // undefined dönme önlemi alıyorum
     pushEntity(player, target.entity, e);
-})
+});

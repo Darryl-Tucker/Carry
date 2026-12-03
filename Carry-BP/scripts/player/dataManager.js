@@ -34,7 +34,7 @@ export function managePlayerData({ Player, Target, PlayerLeave, carryDelete }) {
             if (Target && Target.typeId === "minecraft:player")
                 Target.playAnimation("animation.player.bob.stationary", { blendOutTime: 0.1, controller: "player_sit" });
         }
-    })
+    });
 }
 
 export function playerAnimation() { // Her 5 saniye animasyonu kontrol et
